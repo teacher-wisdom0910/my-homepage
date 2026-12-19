@@ -63,6 +63,18 @@ details p{margin:10px 0 0}
 .cal .w{text-align:center;font-weight:700;background:var(--back)}
 .cal .d{min-height:86px}
 .cal .now{background:var(--soft)}
+/* 노트 모양 일정 목록 */
+.note{margin-top:24px;background:#fffdf6;border:1px solid #e8e2cf;border-radius:12px;padding:22px 26px 22px 64px;position:relative;
+  background-image:repeating-linear-gradient(transparent 0 39px,#dfe7f1 39px 40px);background-position:0 62px;line-height:40px}
+.note::before{content:"";position:absolute;top:0;bottom:0;left:46px;border-left:2px solid #f2b8b5}
+.note h2{margin:0 0 0;line-height:40px}
+.note .month{font-weight:700;color:var(--main);margin-top:0}
+.note ul{list-style:none;margin:0;padding:0}
+.note li{display:flex;gap:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.note .when{color:#7a6a4f;min-width:86px;font-variant-numeric:tabular-nums}
+.note .memo{color:#6b7785;font-size:14px;overflow:hidden;text-overflow:ellipsis}
+.note li.past{color:#a3acb7}.note li.past .when{color:#b8b0a0}
+.note li.today{font-weight:700}
 .cal em{display:block;font-style:normal;background:var(--main);color:#fff;border-radius:5px;padding:2px 6px;margin-top:4px;font-size:13px;line-height:1.45}
 @media(max-width:800px){
   .open{display:block;margin-left:-8px}
@@ -138,10 +150,10 @@ const 내용 = {
     { 파일: "", 설명: "사진 설명 6" }
   ],
 
-  일정: [
-    { 날짜: "2026-12-19", 제목: "홈페이지 만든 날" },
-    { 날짜: "2026-12-28", 제목: "일정 예시" },
-    { 날짜: "2027-01-09", 제목: "다음 일정 예시" }
+  일정: [   // 메모는 써도 되고 비워 둬도 돼요
+    { 날짜: "2026-12-19", 제목: "홈페이지 만든 날", 메모: "지혜의 샘 문을 열었어요" },
+    { 날짜: "2026-12-28", 제목: "일정 예시", 메모: "" },
+    { 날짜: "2027-01-09", 제목: "다음 일정 예시", 메모: "" }
   ],
 
   /* ---------- 다시 공개 ---------- */
@@ -215,7 +227,19 @@ const 달력 = () => {
   칸 += "<div></div>".repeat((7 - (달.getDay() + 끝) % 7) % 7);
   return `<div class="box"><div class="calhead"><button data-m="-1" aria-label="이전 달">이전</button><h2>${y}년 ${m + 1}월</h2><button data-m="1" aria-label="다음 달">다음</button></div><div class="cal">${칸}</div></div>`;
 };
-const 제목 = (t, s) => `<h1>${t}</h1><p class="lead">${s}</p>`;
+// 일정을 날짜 순서로, 달마다 묶어서 노트처럼 보여줘요
+const 노트 = () => {
+  const 목록 = [...내용.일정].sort((a, b) => a.날짜.localeCompare(b.날짜)), 오늘글 = 날짜글(오늘);
+  let 앞달 = "", 줄들 = "";
+  for (const x of 목록) {
+    const [y, m, d] = x.날짜.split("-"), 요일 = "일월화수목금토"[new Date(+y, m - 1, +d).getDay()];
+    if (`${y}-${m}` !== 앞달) { 앞달 = `${y}-${m}`; 줄들 += `<li class="month">${y}년 ${+m}월</li>`; }
+    const 상태 = x.날짜 < 오늘글 ? "past" : x.날짜 === 오늘글 ? "today" : "";
+    줄들 += `<li class="${상태}"><span class="when">${+m}.${+d} (${요일})</span><span>${안전(x.제목)}</span>${x.메모 ? `<span class="memo">${안전(x.메모)}</span>` : ""}</li>`;
+  }
+  return `<div class="note"><h2>📒 일정 노트</h2><ul>${줄들 || "<li>아직 일정이 없어요</li>"}</ul></div>`;
+};
+const 제목 = (t, s) =>`<h1>${t}</h1><p class="lead">${s}</p>`;
 
 const 화면 = {
   home: () => `<div class="box hero"><div><h1>${줄(내용.인사말)}</h1><p class="lead">${줄(내용.인사설명)}</p><a class="btn" href="#class">수업 보기</a></div>${사진칸(내용.대표사진, "여기에 대표 사진")}</div>
@@ -226,7 +250,7 @@ const 화면 = {
   research:() => 제목(글판.research.이름, 글판.research.설명) + `<div class="box">${글목록("research")}</div>`,
   daily: () => 제목("일상", 비공개표시) + `<div class="box grid">${내용.일상.map((p, i) => `<figure>${사진칸(p.파일, p.파일 ? p.설명 : "사진 " + (i + 1))}<figcaption>${안전(p.설명)}</figcaption></figure>`).join("")}</div>`,
   files: () => 세부목록("files", 비공개표시),
-  days: () => 제목("일정", 비공개표시) + 달력(),
+  days: () => 제목("일정", 비공개표시) + 달력() + 노트(),
   qna: () => 제목("질문과 답", "질문을 누르면 답이 열려요") + `<div class="box">${내용.질문.map(q => `<details><summary>${안전(q.질문)}</summary><p>${줄(q.답)}</p></details>`).join("")}</div>`,
   contact: () => 제목("연락", "편하게 연락 주세요") + `<div class="box text">${안전(내용.연락)}</div>`
 };
