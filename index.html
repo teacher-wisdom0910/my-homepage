@@ -149,7 +149,7 @@ const 내용 = {
   소개사진: "home-photo.png",   // 첫 화면 소개글 옆 사진 (선생님이 주신 호수 사진: 가운데는 사진, 가장자리는 수채화로 흐리게). 비우면 사진 없이 글만 보여요
 
   /* ---------- 공개: 누구나 볼 수 있어요 ---------- */
-  수업분류: ["일상 수업", "프로젝트 수업"],   // 수업 안의 세부 목록 이름
+  수업분류: ["일상 수업", "공개 수업", "프로젝트 수업"],   // 수업 안의 세부 목록 이름
   수업: [   // 분류에는 위의 세부 목록 이름 중 하나를 똑같이 쓰세요
     { 분류: "일상 수업", 제목: "일상 수업 이야기", 날짜: "2026-12-19", 본문: "여기에 수업 이야기를 쓰세요.\n\n줄을 바꾸면 화면에서도 줄이 바뀝니다." },
     { 분류: "프로젝트 수업", 제목: "프로젝트 수업 이야기", 날짜: "2026-12-18", 본문: "여기에 수업 이야기를 쓰세요." }
@@ -294,7 +294,7 @@ const 화면 = {
   home: () => `<div class="box hero c1"><div><h1>${줄(내용.인사말)}</h1><p class="lead">${줄(내용.인사설명)}</p></div>${내용.소개사진 ? `<img class="spring" src="${안전(내용.소개사진)}" alt="맑게 고인 샘물">` : ""}</div>
     <div class="two"><div class="box c2"><h2>최근 수업</h2>${글목록("class", 3, true)}</div><div class="box c3"><h2>최근 강의</h2>${글목록("lecture", 3, true)}</div>
     <div class="box c4"><h2>최근 배움</h2>${글목록("learn", 3, true)}</div><div class="box c5"><h2>최근 연구</h2>${글목록("research", 3, true)}</div></div>`,
-  class:   () => 세부목록("class", "보고 싶은 수업을 골라 주세요"),
+  class:   () => 세부목록("class", 글판.class.설명),
   lecture: () => 제목(글판.lecture.이름, 글판.lecture.설명) + `<div class="box">${글목록("lecture")}</div>`,
   learn:   () => 제목(글판.learn.이름, 글판.learn.설명) + `<div class="box">${글목록("learn")}</div>`,
   research:() => 제목(글판.research.이름, 글판.research.설명) + `<div class="box">${글목록("research")}</div>`,
