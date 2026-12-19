@@ -16,7 +16,7 @@
 <style>
 /* ========== 색깔 바꾸는 곳 ========== */
 :root{
-  --main:#1d4f91;     /* 대표 색 (맨 위, 선택한 메뉴) */
+  --main:#1d4f91;     /* 대표 색 (선택한 메뉴, 글자). 맨 위 띠 색은 .top 에서 바꿔요 (맑은 샘물 색) */
   --point:#ffc94d;    /* 강조 색 (버튼) */
   --soft:#eaf1fa;     /* 연한 색 (선택한 메뉴 바탕) */
   --back:#f4f6f9;     /* 전체 바탕 */
@@ -26,7 +26,7 @@
 body{margin:0;background:var(--back);color:var(--ink);font:17px/1.7 "Pretendard","Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all}
 button,a{font:inherit;color:inherit}
 :focus-visible{outline:3px solid var(--point);outline-offset:2px}
-.top{position:sticky;top:0;z-index:3;height:68px;background:var(--main);color:#fff;display:flex;align-items:center;gap:14px;padding:0 28px}
+.top{position:sticky;top:0;z-index:3;height:68px;background:linear-gradient(100deg,#1a6aa3 0%,#1d8fb0 60%,#24a2a6 100%);text-shadow:0 1px 2px rgba(0,40,70,.25);color:#fff;display:flex;align-items:center;gap:14px;padding:0 28px}
 .top strong{font-size:24px;letter-spacing:-.02em}
 .top .face{width:44px;height:44px;border-radius:50%;background:#fff;border:2px solid #fff;object-fit:cover;flex:none}   /* 제목 옆 얼굴 그림 */
 .top span{opacity:.85;font-size:15px;margin-left:auto}
