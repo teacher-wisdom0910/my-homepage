@@ -207,8 +207,8 @@ const 글판 = {
   research:{ 이름: "연구", 설명: "연구한 내용과 결과를 모았어요. 제목을 누르면 읽을 수 있어요", 목록: 내용.연구 }
 };
 const 없음 = "<li><div>아직 글이 없어요</div></li>";
-const 글줄 = (키, g, i) => `<li><a href="#${키}-${i}"><b>${안전(g.제목)}</b><small>${안전(g.날짜)}</small></a></li>`;
-const 글목록 = (키, 개수) => `<ul class="rows">${글판[키].목록.slice(0, 개수).map((g, i) => 글줄(키, g, i)).join("") || 없음}</ul>`;
+const 글줄 = (키, g, i, 날짜없이) => `<li><a href="#${키}-${i}"><b>${안전(g.제목)}</b>${날짜없이 ? "" : `<small>${안전(g.날짜)}</small>`}</a></li>`;
+const 글목록 = (키, 개수, 날짜없이) => `<ul class="rows">${글판[키].목록.slice(0, 개수).map((g, i) => 글줄(키, g, i, 날짜없이)).join("") || 없음}</ul>`;   // 날짜없이: 첫 화면에서는 날짜를 숨겨요
 const 자료줄 = f => `<li>${f.주소 ? `<a href="${안전(f.주소)}" target="_blank" rel="noopener">` : "<div>"}<b>${안전(f.제목)}</b><small>${안전(f.설명)}</small>${f.주소 ? "</a>" : "</div>"}</li>`;
 // 세부 목록이 있는 메뉴: 누르면 세부 목록 제목이 먼저 나오고, 고르면 그 목록의 글이 나와요
 const 세부 = {
@@ -249,7 +249,7 @@ const 제목 = (t, s) =>`<h1>${t}</h1><p class="lead">${s}</p>`;
 
 const 화면 = {
   home: () => `<div class="box hero"><div><h1>${줄(내용.인사말)}</h1><p class="lead">${줄(내용.인사설명)}</p></div></div>
-    <div class="two"><div class="box"><h2>최근 수업</h2>${글목록("class", 3)}</div><div class="box"><h2>최근 강의</h2>${글목록("lecture", 3)}</div></div>`,
+    <div class="two"><div class="box"><h2>최근 수업</h2>${글목록("class", 3, true)}</div><div class="box"><h2>최근 강의</h2>${글목록("lecture", 3, true)}</div></div>`,
   class:   () => 세부목록("class", "보고 싶은 수업을 골라 주세요"),
   lecture: () => 제목(글판.lecture.이름, 글판.lecture.설명) + `<div class="box">${글목록("lecture")}</div>`,
   learn:   () => 제목(글판.learn.이름, 글판.learn.설명) + `<div class="box">${글목록("learn")}</div>`,
