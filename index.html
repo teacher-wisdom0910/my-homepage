@@ -148,13 +148,13 @@ const 내용 = {
    내용은 내 컴퓨터에서 index.html을 더블클릭해 열 때만 보여요 */
 const 메뉴 = [
   { 주소: "home",    이름: "홈",       그림: "M3 11l9-8 9 8M5 9v12h14V9M10 21v-6h4v6" },
-  { 묶음: "공개" },
+  { 묶음: "열린 교실" },
   { 주소: "class",   이름: "수업",     그림: "M12 6c-2-2-6-2-9-1v14c3-1 7-1 9 1 2-2 6-2 9-1V5c-3-1-7-1-9 1v14" },
   { 주소: "lecture", 이름: "강의",     그림: "M3 4h18v12H3zM12 16v4M8 20h8" },
   { 주소: "learn",   이름: "배움",     그림: "M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.8.8 1 1.5 1 2.5h6c0-1 .2-1.7 1-2.5A6 6 0 0 0 12 3" },
   { 주소: "qna",     이름: "질문과 답", 그림: "M4 4h16v13H10l-5 4v-4H4zM8 9h8M8 13h5" },
   { 주소: "contact", 이름: "연락",     그림: "M3 6h18v13H3zM3 7l9 7 9-7" },
-  { 묶음: "비공개 🔒" },
+  { 묶음: "나의 서재 🔒" },
   { 주소: "files",   이름: "자료실",   그림: "M3 5h6l2 3h10v12H3z",                         비공개: true },
   { 주소: "daily",   이름: "일상",     그림: "M4 7h4l2-3h4l2 3h4v13H4zM12 17a4 4 0 1 0 0-8 4 4 0 0 0 0 8", 비공개: true },
   { 주소: "days",    이름: "일정",     그림: "M4 5h16v16H4zM4 10h16M8 3v4M16 3v4",           비공개: true }
@@ -177,8 +177,8 @@ const 글판 = {
   learn:   { 이름: "배움", 설명: "배우고 느낀 것을 기록해요. 제목을 누르면 읽을 수 있어요", 목록: 내용.배움 }
 };
 const 글목록 = (키, 개수) => `<ul class="rows">${글판[키].목록.slice(0, 개수).map((g, i) => `<li><a href="#${키}-${i}"><b>${안전(g.제목)}</b><small>${안전(g.날짜)}</small></a></li>`).join("") || "<li><div>아직 글이 없어요</div></li>"}</ul>`;
-const 비공개표시 = "🔒 비공개 메뉴예요. 내용은 내 컴퓨터에서 열 때만 보이고, 인터넷 홈페이지에서는 잠겨 있어요.";
-const 잠금화면 = 키 => 제목(안전(메뉴.find(x => x.주소 === 키).이름), "🔒 비공개 메뉴예요") + `<div class="box" style="text-align:center;padding:48px 26px"><div style="font-size:40px">🔒</div><p style="margin:8px 0 0">이 메뉴의 내용은 홈페이지 주인만 볼 수 있어요.</p></div>`;
+const 비공개표시 = "🔒 나의 서재예요. 내용은 내 컴퓨터에서 열 때만 보이고, 인터넷 홈페이지에서는 잠겨 있어요.";
+const 잠금화면 = 키 => 제목(안전(메뉴.find(x => x.주소 === 키).이름), "🔒 나의 서재") + `<div class="box" style="text-align:center;padding:48px 26px"><div style="font-size:40px">🔒</div><p style="margin:8px 0 0">나의 서재는 홈페이지 주인만 들어갈 수 있어요.</p></div>`;
 const 다가오는 = () => {
   const 목록 = 내용.일정.filter(x => x.날짜 >= 날짜글(오늘)).sort((a, b) => a.날짜.localeCompare(b.날짜)).slice(0, 3);
   return `<ul class="rows">${목록.map(x => `<li><div><b>${안전(x.제목)}</b><small>${안전(x.날짜)}</small></div></li>`).join("") || "<li><div>다가오는 일정이 없어요</div></li>"}</ul>`;
