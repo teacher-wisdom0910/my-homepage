@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>나만의 홈페이지</title>
+<link rel="icon" href="icon.png">
 <style>
 /* ========== 색깔 바꾸는 곳 ========== */
 :root{
@@ -19,6 +20,7 @@ button,a{font:inherit;color:inherit}
 :focus-visible{outline:3px solid var(--point);outline-offset:2px}
 .top{position:sticky;top:0;z-index:3;height:68px;background:var(--main);color:#fff;display:flex;align-items:center;gap:14px;padding:0 28px}
 .top strong{font-size:24px;letter-spacing:-.02em}
+.top .face{width:44px;height:44px;border-radius:50%;background:#fff;border:2px solid #fff;object-fit:cover;flex:none}   /* 제목 옆 얼굴 그림 */
 .top span{opacity:.85;font-size:15px;margin-left:auto}
 .open{display:none;background:none;border:0;padding:8px;cursor:pointer;line-height:0}
 .side{position:fixed;top:68px;bottom:0;left:0;width:236px;background:#fff;border-right:1px solid #dde4ec;padding:18px 12px;overflow:auto;z-index:2}
@@ -78,7 +80,7 @@ details p{margin:10px 0 0}
 .cal em{display:block;font-style:normal;background:var(--main);color:#fff;border-radius:5px;padding:2px 6px;margin-top:4px;font-size:13px;line-height:1.45}
 @media(max-width:800px){
   .open{display:block;margin-left:-8px}
-  .top{padding:0 18px}.top span{display:none}.top strong{font-size:21px}
+  .top{padding:0 18px}.top span{display:none}.top strong{font-size:21px}.top .face{width:38px;height:38px}
   .side{transform:translateX(-100%);visibility:hidden;transition:transform .2s,visibility .2s;width:260px}
   .side.show{transform:none;visibility:visible;box-shadow:0 0 0 100vmax rgba(20,30,45,.45)}
   main{margin-left:0;padding:22px 16px}
@@ -94,7 +96,7 @@ details p{margin:10px 0 0}
 
 <header class="top">
   <button class="open" aria-label="메뉴 열기" aria-expanded="false"><svg viewBox="0 0 24 24" style="width:26px;height:26px"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
-  <strong id="name"></strong><span id="line"></span>
+  <img class="face" src="icon.png" alt=""><strong id="name"></strong><span id="line"></span>
 </header>
 <nav class="side" id="side" aria-label="메뉴"></nav>
 <main id="main"></main>
