@@ -71,6 +71,11 @@ h2{font-size:21px;margin:0 0 14px}
 .pill .who{font-style:normal;color:#d9600f}   /* 이름표 속 이름 색 */
 h1 .pill{font-size:15px;vertical-align:6px}
 .c2 .pill,.c3 .pill,.c4 .pill,.c5 .pill{background:#fff}   /* 색 상자 안에서는 흰 이름표 */
+/* 메뉴별 이름표: 첫 화면 상자와 같은 파스텔 색 */
+main[data-sec="class"] .pill{background:#ebf7f0;box-shadow:inset 0 0 0 1px #cfe9da}
+main[data-sec="lecture"] .pill{background:#fdf1e8;box-shadow:inset 0 0 0 1px #f3dcc9}
+main[data-sec="learn"] .pill{background:#f3effb;box-shadow:inset 0 0 0 1px #e0d8f1}
+main[data-sec="research"] .pill{background:#fdf8e3;box-shadow:inset 0 0 0 1px #efe5bd}
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
 .grid figure{margin:0}
 .grid figcaption{padding-top:8px}
@@ -313,6 +318,7 @@ function 그리기() {
   const 잠김 = 비공개주소.has(지금) && !내컴퓨터;
   // 수업 글이면 그 세부 목록으로, 아니면 메뉴 목록으로 돌아가요
   const 돌아갈곳 = g && 지금 === "class" && 내용.수업분류.includes(g.분류) ? [`class-c${내용.수업분류.indexOf(g.분류)}`, g.분류] : [지금, g && 글판[지금].이름];
+  $("main").dataset.sec = 지금;
   $("main").innerHTML = 잠김 ? 잠금화면(지금)
     : 분류 ? 세부화면(분류번호[1], 분류번호[2])
     : g ? 제목(안전(g.제목) + 이름표(g), (g.분류 ? 안전(g.분류) + " · " : "") + 안전(g.날짜)) + `<div class="box"><div class="text">${링크글(g.본문)}</div>${g.링크 ? `<p class="btns"><a class="btn" href="${안전(g.링크)}" target="_blank" rel="noopener">${안전(g.링크이름 || "📄 논문 내려받기")}</a>${g.링크2 ? `<a class="btn" href="${안전(g.링크2)}" target="_blank" rel="noopener">${안전(g.링크이름2 || "🔗 더 보기")}</a>` : ""}</p>` : ""}</div><p><a href="#${돌아갈곳[0]}">${안전(돌아갈곳[1])} 목록으로 돌아가기</a></p>`
