@@ -16,7 +16,7 @@
 <style>
 /* ========== 색깔 바꾸는 곳 ========== */
 :root{
-  --main:#1d4f91;     /* 대표 색 (선택한 메뉴, 글자). 맨 위 띠 색은 .top 에서 바꿔요 (푸른 하늘색) */
+  --main:#1d4f91;     /* 대표 색 (선택한 메뉴, 글자). 맨 위 띠 색은 .top 에서 바꿔요 (노을 진 호숫가 색) */
   --point:#ffc94d;    /* 강조 색 (버튼) */
   --soft:#eaf1fa;     /* 연한 색 (선택한 메뉴 바탕) */
   --back:#f4f6f9;     /* 전체 바탕 */
@@ -26,7 +26,7 @@
 body{margin:0;background:var(--back);color:var(--ink);font:17px/1.7 "Pretendard","Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all}
 button,a{font:inherit;color:inherit}
 :focus-visible{outline:3px solid var(--point);outline-offset:2px}
-.top{position:sticky;top:0;z-index:3;height:68px;background:linear-gradient(100deg,#2a7cc4 0%,#3794d8 55%,#4aa8e4 100%);text-shadow:0 1px 2px rgba(0,50,100,.3);color:#fff;display:flex;align-items:center;gap:14px;padding:0 28px}
+.top{position:sticky;top:0;z-index:3;height:68px;background:linear-gradient(100deg,#1c3a45 0%,#2c5559 55%,#3e6b66 100%);border-bottom:3px solid transparent;border-image:linear-gradient(90deg,#e8a35f,#d9785a,#f0c27a) 1;text-shadow:0 1px 2px rgba(0,0,0,.3);color:#fff;display:flex;align-items:center;gap:14px;padding:0 28px}
 .top strong{font-size:24px;letter-spacing:-.02em}
 .top .face{width:44px;height:44px;border-radius:50%;background:#fff;border:2px solid #fff;object-fit:cover;flex:none}   /* 제목 옆 얼굴 그림 */
 .top span{opacity:.85;font-size:15px;margin-left:auto}
@@ -139,7 +139,7 @@ const 내용 = {
   이름: "지혜의 샘",
   한줄소개: "배움의 깊이를 더해 성장하는 지혜의 샘터",
 
-  인사말: "함께 배우고 자라는 지혜의 샘터입니다",
+  인사말: "함께 배우고 성장하는 지혜의 샘터입니다",
   인사설명: "혼자 고민하던 수업 이야기, 이제 함께 나눠요. 수석교사로서 선생님들 곁에서 듣고, 함께 생각하고, 같이 배우는 동료가 되고 싶습니다. 저의 배움과 성장 이야기도 이곳에 하나씩 쌓아 둘게요. 편하게 놀러 오세요!",
   대표사진: "main.png",
   소개사진: "home-photo.png",   // 첫 화면 소개글 옆 사진 (선생님이 주신 호수 사진: 가운데는 사진, 가장자리는 수채화로 흐리게). 비우면 사진 없이 글만 보여요
