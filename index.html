@@ -67,6 +67,9 @@ h2{font-size:21px;margin:0 0 14px}
 .rows a:hover b{color:var(--main);text-decoration:underline;text-underline-offset:4px}
 .rows b{font-weight:600}
 .rows small{color:#5d6b7a;font-size:14px;white-space:nowrap}
+.pill{display:inline-block;margin-left:10px;font-size:13px;font-weight:600;line-height:1.6;color:var(--main);background:var(--soft);border-radius:999px;padding:1px 10px;vertical-align:3px;white-space:nowrap}
+h1 .pill{font-size:15px;vertical-align:6px}
+.c2 .pill,.c3 .pill,.c4 .pill,.c5 .pill{background:#fff}   /* 색 상자 안에서는 흰 이름표 */
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
 .grid figure{margin:0}
 .grid figcaption{padding-top:8px}
@@ -146,7 +149,7 @@ const 내용 = {
   ],
 
   배움: [
-    { 제목: "클로드 코딩으로 홈페이지 만들기", 날짜: "2026-12-19",
+    { 제목: "클로드 코딩으로 홈페이지 만들기", 날짜: "2026-12-19", 꼬리표: "🌱 최아람 선생님께 배움",
       본문: "최아람 선생님의 도움으로 2시간만에 나만의 홈페이지를 만들었습니다. 아직 홈페이지 구축의 원리와 시스템적인 이해는 못했지만, 클로드와 대화하며 메뉴 구성과 편집을 뚝딱할 수 있다는 것이 신기했습니다.\n\n1️⃣ 깃허브(GitHub) 가입하기\n내가 만든 것을 저장하고, 인터넷에 올릴 수 있는 공간이에요. (무료)\n① https://github.com/signup 접속\n② 이메일, 비밀번호, 사용자 이름(영어) 입력\n③ 이메일로 온 인증번호 입력하면 끝!\n✔️ 내 깃허브 주소: github.com/사용자이름\n✔️ 내일 로그인해야 하니 아이디와 비밀번호를 꼭 기억해 주세요.\n\n2️⃣ 클로드 코드 설치하기\n말로 설명하면 AI가 홈페이지나 프로그램을 만들어 주는 도구예요.\n① 내 노트북에 맞는 파일 다운로드\n· 윈도우: https://claude.ai/claude-code/desktop-download?platform=win\n· 맥: https://claude.ai/claude-code/desktop-download?platform=mac\n② 설치 후 앱을 열고 클로드 계정으로 로그인\n③ 왼쪽 위 'Code' 탭이 열리면 준비 완료!\n\n3️⃣ 홈페이지 껍데기 받기\n오늘 쓸 홈페이지 껍데기예요 😊\n👉 https://github.com/ram870622-pixel/my-homepage\n① 오른쪽 위 Fork(포크) → Create fork\n② 초록색 Code(코드) → Download ZIP\n③ 받은 파일 압축 풀기\n④ index.html 더블클릭해서 파란 화면이 나오면 성공!" },
     { 제목: "읽은 책 이야기", 날짜: "2026-12-18", 본문: "배우고 느낀 점을 쓰세요." }
   ],
@@ -229,7 +232,8 @@ const 글판 = {
   research:{ 이름: "연구", 설명: "연구한 내용과 결과를 모았어요. 제목을 누르면 읽을 수 있어요", 목록: 내용.연구 }
 };
 const 없음 = "<li><div>아직 글이 없어요</div></li>";
-const 글줄 = (키, g, i, 날짜없이) => `<li><a href="#${키}-${i}"><b>${안전(g.제목)}</b>${날짜없이 ? "" : `<small>${안전(g.날짜)}</small>`}</a></li>`;
+const 이름표 = g => g.꼬리표 ? `<span class="pill">${안전(g.꼬리표)}</span>` : "";   // 제목 옆 작은 이름표 (꼬리표: "..." 로 적어요)
+const 글줄 = (키, g, i, 날짜없이) => `<li><a href="#${키}-${i}"><b>${안전(g.제목)}${이름표(g)}</b>${날짜없이 ? "" : `<small>${안전(g.날짜)}</small>`}</a></li>`;
 const 글목록 = (키, 개수, 날짜없이) => `<ul class="rows">${글판[키].목록.slice(0, 개수).map((g, i) => 글줄(키, g, i, 날짜없이)).join("") || 없음}</ul>`;   // 날짜없이: 첫 화면에서는 날짜를 숨겨요
 const 자료줄 = f => `<li>${f.주소 ? `<a href="${안전(f.주소)}" target="_blank" rel="noopener">` : "<div>"}<b>${안전(f.제목)}</b><small>${안전(f.설명)}</small>${f.주소 ? "</a>" : "</div>"}</li>`;
 // 세부 목록이 있는 메뉴: 누르면 세부 목록 제목이 먼저 나오고, 고르면 그 목록의 글이 나와요
@@ -293,7 +297,7 @@ function 그리기() {
   const 돌아갈곳 = g && 지금 === "class" && 내용.수업분류.includes(g.분류) ? [`class-c${내용.수업분류.indexOf(g.분류)}`, g.분류] : [지금, g && 글판[지금].이름];
   $("main").innerHTML = 잠김 ? 잠금화면(지금)
     : 분류 ? 세부화면(분류번호[1], 분류번호[2])
-    : g ? 제목(안전(g.제목), (g.분류 ? 안전(g.분류) + " · " : "") + 안전(g.날짜)) + `<div class="box"><div class="text">${링크글(g.본문)}</div>${g.링크 ? `<p style="margin:22px 0 0"><a class="btn" href="${안전(g.링크)}" target="_blank" rel="noopener">${안전(g.링크이름 || "📄 논문 내려받기")}</a></p>` : ""}</div><p><a href="#${돌아갈곳[0]}">${안전(돌아갈곳[1])} 목록으로 돌아가기</a></p>`
+    : g ? 제목(안전(g.제목) + 이름표(g), (g.분류 ? 안전(g.분류) + " · " : "") + 안전(g.날짜)) + `<div class="box"><div class="text">${링크글(g.본문)}</div>${g.링크 ? `<p style="margin:22px 0 0"><a class="btn" href="${안전(g.링크)}" target="_blank" rel="noopener">${안전(g.링크이름 || "📄 논문 내려받기")}</a></p>` : ""}</div><p><a href="#${돌아갈곳[0]}">${안전(돌아갈곳[1])} 목록으로 돌아가기</a></p>`
     : 화면[지금]();
   $("side").innerHTML = 메뉴.map(x => x.묶음 ? `<p>${안전(x.묶음)}</p>` : `<a href="#${x.주소}"${x.주소 === 지금 ? ' class="on" aria-current="page"' : ""}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${x.그림}"/></svg>${안전(x.이름)}</a>`).join("");
   메뉴열기(false); scrollTo(0, 0);
