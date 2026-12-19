@@ -122,10 +122,11 @@ const 내용 = {
   ],
 
   /* ---------- 비공개: 내 컴퓨터에서 열 때만 보여요 ---------- */
-  자료분류: ["수업준비자료", "학생활동결과물"],   // 자료실 안의 칸 이름
-  자료: [   // 주소 예: "lecture.pdf" 또는 "https://..."
+  자료분류: ["학생수업결과물", "수업준비자료", "수업후성찰"],   // 자료실 안의 세부 목록 이름
+  자료: [   // 분류에는 위의 세부 목록 이름 중 하나를 똑같이 쓰세요. 주소 예: "lecture.pdf" 또는 "https://..."
+    { 분류: "학생수업결과물", 제목: "학생 수업 결과물 이름", 설명: "링크", 주소: "" },
     { 분류: "수업준비자료", 제목: "수업 준비 자료 이름", 설명: "PDF", 주소: "" },
-    { 분류: "학생활동결과물", 제목: "학생 활동 결과물 이름", 설명: "링크", 주소: "" }
+    { 분류: "수업후성찰", 제목: "수업 후 성찰 기록", 설명: "문서", 주소: "" }
   ],
 
   일상: [
@@ -191,8 +192,13 @@ const 없음 = "<li><div>아직 글이 없어요</div></li>";
 const 글줄 = (키, g, i) => `<li><a href="#${키}-${i}"><b>${안전(g.제목)}</b><small>${안전(g.날짜)}</small></a></li>`;
 const 글목록 = (키, 개수) => `<ul class="rows">${글판[키].목록.slice(0, 개수).map((g, i) => 글줄(키, g, i)).join("") || 없음}</ul>`;
 const 자료줄 = f => `<li>${f.주소 ? `<a href="${안전(f.주소)}" target="_blank" rel="noopener">` : "<div>"}<b>${안전(f.제목)}</b><small>${안전(f.설명)}</small>${f.주소 ? "</a>" : "</div>"}</li>`;
-// 분류별로 칸을 나눠 보여줘요
-const 칸나누기 = (분류들, 목록, 한줄) => `<div style="display:grid;gap:20px">${분류들.map(c => `<div class="box"><h2>${안전(c)}</h2><ul class="rows">${목록.map((x, i) => x.분류 === c ? 한줄(x, i) : "").join("") || 없음}</ul></div>`).join("")}</div>`;
+// 세부 목록이 있는 메뉴: 누르면 세부 목록 제목이 먼저 나오고, 고르면 그 목록의 글이 나와요
+const 세부 = {
+  class: { 이름: "수업",   분류들: 내용.수업분류, 목록: 내용.수업, 한줄: (x, i) => 글줄("class", x, i), 안내: "제목을 누르면 읽을 수 있어요" },
+  files: { 이름: "자료실", 분류들: 내용.자료분류, 목록: 내용.자료, 한줄: x => 자료줄(x),            안내: "자료를 누르면 열려요" }
+};
+const 세부목록 = (키, 설명) => 제목(세부[키].이름, 설명) + `<div class="box"><ul class="rows">${세부[키].분류들.map((c, n) => `<li><a href="#${키}-c${n}"><b>${안전(c)}</b><small>${세부[키].목록.filter(x => x.분류 === c).length}개</small></a></li>`).join("")}</ul></div>`;
+const 세부화면 = (키, n) => { const s = 세부[키], c = s.분류들[n]; return 제목(안전(c), s.안내) + `<div class="box"><ul class="rows">${s.목록.map((x, i) => x.분류 === c ? s.한줄(x, i) : "").join("") || 없음}</ul></div><p><a href="#${키}">${s.이름} 목록으로 돌아가기</a></p>`; };
 const 비공개표시 = "🔒 나의 서재예요. 내용은 내 컴퓨터에서 열 때만 보이고, 인터넷 홈페이지에서는 잠겨 있어요.";
 const 잠금화면 = 키 => 제목(안전(메뉴.find(x => x.주소 === 키).이름), "🔒 나의 서재") + `<div class="box" style="text-align:center;padding:48px 26px"><div style="font-size:40px">🔒</div><p style="margin:8px 0 0">나의 서재는 홈페이지 주인만 들어갈 수 있어요.</p></div>`;
 const 다가오는 = () => {
@@ -214,12 +220,12 @@ const 제목 = (t, s) => `<h1>${t}</h1><p class="lead">${s}</p>`;
 const 화면 = {
   home: () => `<div class="box hero"><div><h1>${줄(내용.인사말)}</h1><p class="lead">${줄(내용.인사설명)}</p><a class="btn" href="#class">수업 보기</a></div>${사진칸(내용.대표사진, "여기에 대표 사진")}</div>
     <div class="two"><div class="box"><h2>최근 수업</h2>${글목록("class", 3)}</div><div class="box"><h2>최근 강의</h2>${글목록("lecture", 3)}</div></div>`,
-  class:   () => 제목("수업", "보고 싶은 수업을 골라 주세요") + `<div class="box"><ul class="rows">${내용.수업분류.map((c, n) => `<li><a href="#class-c${n}"><b>${안전(c)}</b><small>글 ${내용.수업.filter(g => g.분류 === c).length}개</small></a></li>`).join("")}</ul></div>`,
+  class:   () => 세부목록("class", "보고 싶은 수업을 골라 주세요"),
   lecture: () => 제목(글판.lecture.이름, 글판.lecture.설명) + `<div class="box">${글목록("lecture")}</div>`,
   learn:   () => 제목(글판.learn.이름, 글판.learn.설명) + `<div class="box">${글목록("learn")}</div>`,
   research:() => 제목(글판.research.이름, 글판.research.설명) + `<div class="box">${글목록("research")}</div>`,
   daily: () => 제목("일상", 비공개표시) + `<div class="box grid">${내용.일상.map((p, i) => `<figure>${사진칸(p.파일, p.파일 ? p.설명 : "사진 " + (i + 1))}<figcaption>${안전(p.설명)}</figcaption></figure>`).join("")}</div>`,
-  files: () => 제목("자료실", 비공개표시) + 칸나누기(내용.자료분류, 내용.자료, 자료줄),
+  files: () => 세부목록("files", 비공개표시),
   days: () => 제목("일정", 비공개표시) + 달력(),
   qna: () => 제목("질문과 답", "질문을 누르면 답이 열려요") + `<div class="box">${내용.질문.map(q => `<details><summary>${안전(q.질문)}</summary><p>${줄(q.답)}</p></details>`).join("")}</div>`,
   contact: () => 제목("연락", "편하게 연락 주세요") + `<div class="box text">${안전(내용.연락)}</div>`
@@ -227,13 +233,13 @@ const 화면 = {
 
 function 그리기() {
   const 주소 = location.hash.slice(1) || "home", 글번호 = 주소.match(/^(class|lecture|learn|research)-(\d+)$/), g = 글번호 && 글판[글번호[1]].목록[글번호[2]];
-  const 분류번호 = 주소.match(/^class-c(\d+)$/), 분류 = 분류번호 && 내용.수업분류[분류번호[1]];
-  let 지금 = g ? 글번호[1] : 분류 ? "class" : 화면[주소] ? 주소 : "home";
+  const 분류번호 = 주소.match(/^(class|files)-c(\d+)$/), 분류 = 분류번호 && 세부[분류번호[1]].분류들[분류번호[2]];
+  let 지금 = g ? 글번호[1] : 분류 ? 분류번호[1] : 화면[주소] ? 주소 : "home";
   const 잠김 = 비공개주소.has(지금) && !내컴퓨터;
   // 수업 글이면 그 세부 목록으로, 아니면 메뉴 목록으로 돌아가요
   const 돌아갈곳 = g && 지금 === "class" && 내용.수업분류.includes(g.분류) ? [`class-c${내용.수업분류.indexOf(g.분류)}`, g.분류] : [지금, g && 글판[지금].이름];
   $("main").innerHTML = 잠김 ? 잠금화면(지금)
-    : 분류 ? 제목(안전(분류), "제목을 누르면 읽을 수 있어요") + `<div class="box"><ul class="rows">${내용.수업.map((x, i) => x.분류 === 분류 ? 글줄("class", x, i) : "").join("") || 없음}</ul></div><p><a href="#class">수업 목록으로 돌아가기</a></p>`
+    : 분류 ? 세부화면(분류번호[1], 분류번호[2])
     : g ? 제목(안전(g.제목), (g.분류 ? 안전(g.분류) + " · " : "") + 안전(g.날짜)) + `<div class="box text">${안전(g.본문)}</div><p><a href="#${돌아갈곳[0]}">${안전(돌아갈곳[1])} 목록으로 돌아가기</a></p>`
     : 화면[지금]();
   $("side").innerHTML = 메뉴.map(x => x.묶음 ? `<p>${안전(x.묶음)}</p>` : `<a href="#${x.주소}"${x.주소 === 지금 ? ' class="on" aria-current="page"' : ""}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${x.그림}"/></svg>${안전(x.이름)}</a>`).join("");
