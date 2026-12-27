@@ -251,7 +251,7 @@ function 지우기창(키, g) {
 }
 
 function 연락창() {
-  const d = 창(`<form><h2>연락 내용 고치기</h2><p class="warn">누구나 볼 수 있어요. 전화번호나 집 주소는 쓰지 마세요.</p><label>내용<textarea name="t" required></textarea></label>
+  const d = 창(`<form><h2>연락 내용 고치기</h2><p class="warn">누구나 볼 수 있어요. 전화번호나 집 주소는 쓰지 마세요. 구글 설문지 주소를 넣으면 신청서가 화면에 바로 보여요.</p><label>내용<textarea name="t" required></textarea></label>
     <p class="err" role="alert"></p><div class="tools"><button class="btn" type="submit">홈페이지에 올리기</button><button class="btn2" type="button" data-x>취소</button></div></form>`);
   const t = d.querySelector("textarea"); t.value = 내용.연락;
   닫기조심(d, () => t.value !== 내용.연락);

@@ -155,6 +155,7 @@ dialog.write::backdrop{background:rgba(20,30,45,.5)}
 .write [hidden]{display:none!important}
 .toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);z-index:9;width:max-content;max-width:calc(100vw - 32px);background:#1c3a45;color:#fff;border-radius:10px;padding:12px 20px;font-size:15px}
 @media(max-width:560px){.write .pair,.write .link{grid-template-columns:1fr}dialog.write{padding:18px}}
+  iframe.form { display:block; width:100%; height:1150px; margin-top:16px; border:1px solid #dfe3ea; border-radius:14px; background:#fff; }
 </style>
 </head>
 <body>
@@ -303,7 +304,12 @@ const 화면 = {
   daily: () => 제목("일상", 비공개표시) + `<div class="box grid">${내용.일상.map((p, i) => `<figure>${사진칸(p.파일, p.파일 ? p.설명 : "사진 " + (i + 1))}<figcaption>${안전(p.설명)}</figcaption></figure>`).join("")}</div>`,
   files: () => 세부목록("files", 비공개표시),
   days: () => 제목("일정", 비공개표시) + 달력() + 노트(),
-  contact: () => 제목("연락", "편하게 연락 주세요") + `<div class="box text">${안전(내용.연락)}</div>`
+  contact: () => {   // 연락 글에 구글 설문지 주소가 있으면 그 자리에 신청서를 바로 보여줘요
+    const 주소 = (String(내용.연락).match(/https:\/\/(?:docs\.google\.com\/forms\/d\/e\/[\w-]+\/viewform|forms\.gle\/\w+)[^\s]*/) || [""])[0], 글 = String(내용.연락).replace(주소, "").trim(), 긴주소 = 주소.split("?")[0];
+    return 제목("연락", 주소 ? "강의 요청이나 궁금한 점을 남겨 주세요" : "편하게 연락 주세요") + (글 ? `<div class="box text">${안전(글)}</div>` : "")
+      + (주소.includes("docs.google.com") ? `<iframe class="form" src="${안전(긴주소)}?embedded=true" title="강의 요청 · 질문 남기기"></iframe>` : "")
+      + (주소 ? `<p><a class="btn" href="${안전(긴주소)}" target="_blank" rel="noopener">📝 새 창에서 쓰기</a></p>` : "");
+  }
 };
 
 function 그리기() {
