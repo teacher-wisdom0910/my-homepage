@@ -247,7 +247,7 @@ const 글판 = {
 const 링크들 = g => Object.keys(g).filter(k => /^링크\d*$/.test(k) && g[k]).sort((a, b) => (a.slice(2) || 1) - (b.slice(2) || 1)).map(k => ({ 주소: g[k], 이름: g["링크이름" + k.slice(2)] || "🔗 더 보기" }));
 const 글내용 = g => { const 단추 = 링크들(g).map(x => `<a class="btn" href="${안전(x.주소)}" target="_blank" rel="noopener">${안전(x.이름)}</a>`).join(""); return `<div class="text">${링크글(g.본문)}</div>${단추 ? `<p class="btns">${단추}</p>` : ""}`; };
 const 없음 = "<li><div>아직 글이 없어요</div></li>";
-const 이름표 = g => g.꼬리표 ? ` <span class="pill">${안전(g.꼬리표).replace(/^(.+?)(\s*(?:선생님|수석님|교수님))/, '<em class="who">$1</em>$2')}</span>` : "";   // "선생님" 앞의 이름은 다른 색   // 제목 옆 작은 이름표 (꼬리표: "..." 로 적어요)
+const 이름표 = g => g.꼬리표 ? ` <span class="pill">${안전(g.꼬리표).replace(/^(.+?)(\s*(?:선생님|수석님|교수님|박사님|작가님|강사님|(?<=\s)\S*장님))/, '<em class="who">$1</em>$2')}</span>` : "";   // "선생님", "분과장님" 같은 호칭 앞의 이름은 다른 색   // 제목 옆 작은 이름표 (꼬리표: "..." 로 적어요)
 const 글줄 = (키, g, 날짜없이) => `<li><a href="#${키}-${안전(g.번호)}"><b>${안전(g.제목)}${이름표(g)}</b>${날짜없이 ? "" : `<small>${안전(g.날짜)}</small>`}</a></li>`;
 const 글목록 = (키, 개수, 날짜없이) => `<ul class="rows">${글판[키].목록.slice(0, 개수).map(g => 글줄(키, g, 날짜없이)).join("") || 없음}</ul>`;   // 날짜없이: 첫 화면에서는 날짜를 숨겨요
 const 자료줄 = f => `<li>${f.주소 ? `<a href="${안전(f.주소)}" target="_blank" rel="noopener">` : "<div>"}<b>${안전(f.제목)}</b><small>${안전(f.설명)}</small>${f.주소 ? "</a>" : "</div>"}</li>`;
