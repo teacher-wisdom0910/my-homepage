@@ -166,7 +166,8 @@ dialog.write::backdrop{background:rgba(20,30,45,.5)}
 <nav class="side" id="side" aria-label="메뉴"></nav>
 <main id="main"></main>
 
-<script src="posts.js"></script>
+<!-- 글 목록(posts.js)은 브라우저가 기억해 둔 예전 것 대신 항상 새것을 받아 와요 (주소 뒤 숫자가 1분마다 바뀜) -->
+<script>document.write('<script src="posts.js?t=' + Math.floor(Date.now() / 60000) + '"><\/script>');</script>
 <script>
 /* =====================================================
    내용 바꾸는 곳: 따옴표 안의 글자만 바꾸면 됩니다
